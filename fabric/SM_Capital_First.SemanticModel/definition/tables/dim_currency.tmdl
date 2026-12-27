@@ -1,0 +1,39 @@
+table dim_currency
+	lineageTag: bbb7e91b-d130-4850-87e0-5783c5505c06
+	sourceLineageTag: [dbo].[dim_currency]
+
+	column currency_code
+		dataType: string
+		lineageTag: d2d260c0-86a3-426c-9a80-bbf8eb86bbe7
+		sourceLineageTag: currency_code
+		summarizeBy: none
+		sourceColumn: currency_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency_name
+		dataType: string
+		lineageTag: f5ffa3dd-2e72-4470-a5e7-ff22d3396f2f
+		sourceLineageTag: currency_name
+		summarizeBy: none
+		sourceColumn: currency_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency_key
+		dataType: int64
+		formatString: 0
+		lineageTag: b5915214-a94a-4381-a05c-81162bc94a4e
+		sourceLineageTag: currency_key
+		summarizeBy: sum
+		sourceColumn: currency_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_currency = entity
+		mode: directLake
+		source
+			entityName: dim_currency
+			schemaName: dbo
+			expressionSource: 'DirectLake - LH_CapitalMarkets_Gold'
+

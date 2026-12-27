@@ -1,0 +1,190 @@
+table fact_market_prices
+	lineageTag: 014e0804-429a-411c-8121-a229c88f7b65
+	sourceLineageTag: [dbo].[fact_market_prices]
+
+	column asset_class
+		dataType: string
+		lineageTag: d9026a13-5ced-4d3a-aa8b-b61f0c2bd17c
+		sourceLineageTag: asset_class
+		summarizeBy: none
+		sourceColumn: asset_class
+
+		annotation SummarizationSetBy = Automatic
+
+	column open_price
+		dataType: double
+		lineageTag: 0aab17b5-27e1-4200-8658-537f6786016c
+		sourceLineageTag: open_price
+		summarizeBy: sum
+		sourceColumn: open_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column high_price
+		dataType: double
+		lineageTag: 5509c274-3c13-43c3-8fc9-99399db41565
+		sourceLineageTag: high_price
+		summarizeBy: sum
+		sourceColumn: high_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column low_price
+		dataType: double
+		lineageTag: a39af19a-2a75-4c57-9e13-9f1333f753e3
+		sourceLineageTag: low_price
+		summarizeBy: sum
+		sourceColumn: low_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column close_price
+		dataType: double
+		lineageTag: d1d2a8f1-711c-47b0-a7d1-a4e0f1543d8c
+		sourceLineageTag: close_price
+		summarizeBy: sum
+		sourceColumn: close_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column adjusted_close
+		dataType: double
+		lineageTag: 29505e39-8e4b-435c-8c2c-013a0641310f
+		sourceLineageTag: adjusted_close
+		summarizeBy: sum
+		sourceColumn: adjusted_close
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column traded_volume
+		dataType: int64
+		formatString: 0
+		lineageTag: 68dcbcd3-cc49-44ed-bf0b-86365a032889
+		sourceLineageTag: traded_volume
+		summarizeBy: sum
+		sourceColumn: traded_volume
+
+		annotation SummarizationSetBy = Automatic
+
+	column market_cap
+		dataType: double
+		lineageTag: 981b5816-b586-43b7-a50a-53f9bc1a8e15
+		sourceLineageTag: market_cap
+		summarizeBy: sum
+		sourceColumn: market_cap
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column clean_price
+		dataType: double
+		lineageTag: 66132716-23b5-49e5-a8c5-c66a8d731697
+		sourceLineageTag: clean_price
+		summarizeBy: sum
+		sourceColumn: clean_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column dirty_price
+		dataType: double
+		lineageTag: 19cad940-91ee-4b5b-b1e8-f06bbbd5405b
+		sourceLineageTag: dirty_price
+		summarizeBy: sum
+		sourceColumn: dirty_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column accrued_interest_per_100
+		dataType: double
+		lineageTag: 3c5f5e10-d793-4a7b-8a72-53265e5b1471
+		sourceLineageTag: accrued_interest_per_100
+		summarizeBy: sum
+		sourceColumn: accrued_interest_per_100
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column yield_to_maturity
+		dataType: double
+		lineageTag: 523648a5-a13d-4a41-a535-ccf81b05f263
+		sourceLineageTag: yield_to_maturity
+		summarizeBy: sum
+		sourceColumn: yield_to_maturity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column currency_key
+		dataType: int64
+		formatString: 0
+		lineageTag: b59757ae-f379-4639-b28f-ac778b6fe6a8
+		sourceLineageTag: currency_key
+		summarizeBy: sum
+		sourceColumn: currency_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column instrument_key
+		dataType: int64
+		formatString: 0
+		lineageTag: b3209f12-4e03-445e-bc0a-27ad50cd5e51
+		sourceLineageTag: instrument_key
+		summarizeBy: sum
+		sourceColumn: instrument_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column issuer_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 540c04ad-ebfe-4595-b098-339bebbd4dcd
+		sourceLineageTag: issuer_key
+		summarizeBy: sum
+		sourceColumn: issuer_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column exchange_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 3fd4238b-a713-4149-8e17-e3650b266965
+		sourceLineageTag: exchange_key
+		summarizeBy: sum
+		sourceColumn: exchange_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column market_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 1e874701-d7fa-478a-bf75-992dc87500fb
+		sourceLineageTag: market_date_key
+		summarizeBy: sum
+		sourceColumn: market_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_market_prices = entity
+		mode: directLake
+		source
+			entityName: fact_market_prices
+			schemaName: dbo
+			expressionSource: 'DirectLake - LH_CapitalMarkets_Gold'
+

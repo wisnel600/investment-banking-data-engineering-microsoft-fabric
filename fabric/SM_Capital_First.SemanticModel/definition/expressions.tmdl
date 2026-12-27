@@ -1,0 +1,9 @@
+expression 'DirectLake - LH_CapitalMarkets_Gold' =
+		let
+		    Source = AzureStorage.DataLake("https://onelake.dfs.fabric.microsoft.com/afbaa40d-b077-41f2-865c-23ebfdd05835/6ae48cfe-8ad1-4ddf-a3a3-1a02b443b3bf", [HierarchicalNavigation=true])
+		in
+		    Source
+	lineageTag: 3a852a14-4e26-4fdb-89bd-73dc0e22507a
+
+	annotation PBI_IncludeFutureArtifacts = False
+

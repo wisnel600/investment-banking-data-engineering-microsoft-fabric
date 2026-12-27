@@ -1,0 +1,549 @@
+table _Measures
+	lineageTag: 86cd3d49-08b0-4d10-a997-ec004bc9e8bf
+
+	measure 'Equity Gross Traded Value' =
+			
+			SUM('fact_equity_trades'[gross_amount])
+		formatString: 0.00
+		lineageTag: 7f95a369-0911-4444-8375-232172eb4b62
+
+	measure 'Equity Trade Count' =
+			
+			COUNTROWS('fact_equity_trades')
+		formatString: 0
+		lineageTag: 90841c49-bf9b-4111-b79f-f81fd1b24dc1
+
+	measure 'Equity Shares Traded' =
+			
+			SUM('fact_equity_trades'[quantity])
+		formatString: 0
+		lineageTag: d4457cff-31bc-41f0-9b11-208bbcb876ff
+
+	measure 'Equity Commission' =
+			
+			SUM('fact_equity_trades'[commission])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: da00f164-e28a-432f-bb2e-8b62d439d714
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Equity Weighted Average Price' =
+			
+			DIVIDE(
+			    SUMX(
+			        'fact_equity_trades',
+			        'fact_equity_trades'[quantity] *
+			        'fact_equity_trades'[price]
+			    ),
+			    [Equity Shares Traded]
+			)
+		formatString: #,0.00
+		lineageTag: eef6e52a-8419-4a10-801a-fe4202d9329f
+
+	measure 'Bond Gross Traded Value' =
+			
+			SUM('fact_bond_trades'[gross_amount])
+		formatString: 0.00
+		lineageTag: 52355bf6-1f7d-478f-b3a0-274d5a487d18
+
+	measure 'Bond Trade Count' =
+			
+			DISTINCTCOUNT('fact_bond_trades'[bond_trade_id])
+		formatString: 0
+		lineageTag: 95f35c5b-beb9-46c4-af2f-2946057deee2
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Bond Weighted Average Yield' =
+			
+			DIVIDE(
+			    SUMX(
+			        'fact_bond_trades',
+			        'fact_bond_trades'[gross_amount] *
+			        'fact_bond_trades'[yield_to_maturity]
+			    ),
+			    [Bond Gross Traded Value]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: f137aa3c-25a7-4eed-9540-f87403d5ec9d
+
+	measure 'Market Observation Count' =
+			
+			COUNTROWS('fact_market_prices')
+		formatString: 0
+		lineageTag: 8348c530-1434-46be-8fed-f79054454d51
+
+	measure 'Equity Market Volume' =
+			
+			CALCULATE(
+			    SUM('fact_market_prices'[traded_volume]),
+			    'fact_market_prices'[asset_class] = "EQUITY"
+			)
+		formatString: 0
+		lineageTag: 4f67fc8e-4ea5-4ebd-b8b8-12f4a3df1d5a
+
+	measure 'Equity Market Cap - Latest Snapshot' =
+			
+			VAR LatestDate =
+			    CALCULATE(
+			        MAX('fact_market_prices'[market_date_key]),
+			        REMOVEFILTERS('dim_date'),
+			        'fact_market_prices'[asset_class] = "EQUITY"
+			    )
+			RETURN
+			    CALCULATE(
+			        SUM('fact_market_prices'[market_cap]),
+			        REMOVEFILTERS('dim_date'),
+			        'fact_market_prices'[asset_class] = "EQUITY",
+			        'fact_market_prices'[market_date_key] = LatestDate
+			    )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: be1b63b8-3c72-466d-85c6-8032542038b6
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Total Settlement Amount' =
+			
+			SUM('fact_settlements'[settlement_amount])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: a924aea6-f93e-4c25-b259-29b7f03e018a
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Settlement Count' =
+			
+			DISTINCTCOUNT('fact_settlements'[settlement_id])
+		formatString: 0
+		lineageTag: a041c1c0-2ab8-43dc-8794-9b15073929e8
+
+	measure 'Total Trade Count' =
+			
+			[Equity Trade Count] + [Bond Trade Count]
+		formatString: 0
+		lineageTag: 68689425-b011-46bd-b8a2-f075b514b21c
+
+	measure 'Total Gross Traded Value' =
+			
+			[Equity Gross Traded Value] + [Bond Gross Traded Value]
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 50cff44c-170a-488a-bdba-9434df938c1f
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Latest Equity Closing Price' =
+			
+			VAR LatestDate =
+			    CALCULATE(
+			        MAX('fact_market_prices'[market_date_key]),
+			        'fact_market_prices'[asset_class] = "EQUITY"
+			    )
+			RETURN
+			    CALCULATE(
+			        AVERAGE('fact_market_prices'[close_price]),
+			        'fact_market_prices'[asset_class] = "EQUITY",
+			        'fact_market_prices'[market_date_key] = LatestDate
+			    )
+		lineageTag: 53d36efb-2ba6-4b28-abac-276f3ee0712c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Equity Daily High' =
+			
+			CALCULATE(
+			    MAX('fact_market_prices'[high_price]),
+			    'fact_market_prices'[asset_class] = "EQUITY"
+			)
+		lineageTag: 37faf45e-e580-4612-b194-cfdc3ee27306
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Equity Daily Low' =
+			
+			CALCULATE(
+			    MIN('fact_market_prices'[low_price]),
+			    'fact_market_prices'[asset_class] = "EQUITY"
+			)
+		lineageTag: 34ba1f2c-4558-4902-beee-a3517989385d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'IPO Count' =
+			
+			DISTINCTCOUNT('fact_ipo'[ipo_id])
+		formatString: 0
+		lineageTag: 225c0ef2-a468-4cf5-b02c-cc95250846ec
+
+	measure 'Total IPO Proceeds' =
+			
+			SUM('fact_ipo'[issue_size])
+		formatString: #,0.00
+		lineageTag: 77addadd-fde2-416e-8b50-c123fc75b86b
+
+	measure 'Average IPO Size' =
+			
+			DIVIDE(
+			    [Total IPO Proceeds],
+			    [IPO Count]
+			)
+		formatString: #,0.00
+		lineageTag: 26828e02-5c5c-4431-a766-7ee398cbf9a5
+
+	measure 'IPO Shares Offered' =
+			
+			SUM('fact_ipo'[shares_offered])
+		formatString: 0
+		lineageTag: ef16d6d0-c404-4432-9896-3a65f7dfcc4f
+
+	measure 'Average Subscription Ratio' =
+			
+			AVERAGE('fact_ipo'[subscription_ratio])
+		formatString: #,0.00
+		lineageTag: 92c26bd8-f45e-4fe8-89a0-1c0b4b814878
+
+	measure 'Maximum Subscription Ratio' =
+			
+			MAX('fact_ipo'[subscription_ratio])
+		formatString: #,0.00
+		lineageTag: 91cb8033-6dc5-474d-8ba2-b2995ab64ec1
+
+	measure 'Minimum Subscription Ratio' =
+			
+			MIN('fact_ipo'[subscription_ratio])
+		formatString: #,0.00
+		lineageTag: b3c6366f-b90d-490e-8a4e-d6b71bdc04b7
+
+	measure 'Total Underwriting Fees' =
+			
+			SUM('fact_ipo'[underwriting_fee])
+		formatString: #,0.00
+		lineageTag: 09b3c9b3-01b3-4d09-9059-c19311de07e4
+
+	measure 'Average Underwriting Fee' =
+			
+			AVERAGE('fact_ipo'[underwriting_fee])
+		formatString: #,0.00
+		lineageTag: 84b3fd5d-5c0c-429b-8dc7-698435038c84
+
+	measure 'Underwriting Fee Percentage' =
+			
+			DIVIDE(
+			    [Total Underwriting Fees],
+			    [Total IPO Proceeds]
+			)
+		formatString: 0%;-0%;0%
+		lineageTag: 70f01c02-1ed5-413e-b035-4c45b4c0e06f
+
+	measure 'IPO Status Count' =
+			
+			DISTINCTCOUNT('fact_ipo'[ipo_id])
+		formatString: 0
+		lineageTag: 6c910d96-17e9-4bbe-9a67-00ff52c4110f
+
+	measure 'IPOs Listed' =
+			
+			CALCULATE(
+			    [IPO Count],
+			    NOT ISBLANK('fact_ipo'[listing_date_key])
+			)
+		formatString: 0
+		lineageTag: d5fb346e-b027-4c72-9c0c-6dd77edd5be6
+
+	measure 'IPO Listing Rate' =
+			
+			DIVIDE(
+			    [IPOs Listed],
+			    [IPO Count]
+			)
+		formatString: 0%;-0%;0%
+		lineageTag: c8ee6599-2fe5-454e-9bce-8b5597a86a5b
+
+	measure 'Average Bond Trade Size' =
+			
+			DIVIDE(
+			    [Bond Gross Traded Value],
+			    [Bond Trade Count]
+			)
+		formatString: 0.00
+		lineageTag: b8908c99-526c-4318-bfa3-f68caebf29e0
+
+	measure 'Successful Settlements' =
+			
+			CALCULATE(
+			    [Settlement Count],
+			    'fact_settlements'[settlement_status] = "SETTLED"
+			)
+		formatString: 0
+		lineageTag: b3de3ea5-7477-4824-92d0-10bd1d79dff0
+
+	measure 'Failed Settlements' =
+			
+			CALCULATE(
+			    [Settlement Count],
+			    'fact_settlements'[settlement_status] = "FAILED"
+			)
+		formatString: 0
+		lineageTag: 2d889b39-113a-4817-bd8d-e7236213c5e8
+
+	measure 'Pending Settlements' =
+			
+			CALCULATE(
+			    [Settlement Count],
+			    'fact_settlements'[settlement_status] = "PENDING"
+			)
+		formatString: 0
+		lineageTag: 7d79e0d6-19b4-4be9-9f82-cb017a1e6b76
+
+	measure 'Cancelled Settlements' =
+			
+			CALCULATE(
+			    [Settlement Count],
+			    'fact_settlements'[settlement_status] = "CANCELLED"
+			)
+		formatString: 0
+		lineageTag: 028f71dd-395b-47c4-87ef-677bad29e82c
+
+	measure 'Settlement Success Rate' =
+			
+			DIVIDE(
+			    COALESCE([Successful Settlements], 0),
+			    CALCULATE(
+			        [Settlement Count],
+			        REMOVEFILTERS(
+			            'fact_settlements'[settlement_status]
+			        )
+			    )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a22a5b38-919a-4520-b191-c58fbc4ea412
+
+	measure 'Settlement Failure Rate' =
+			
+			DIVIDE(
+			    COALESCE([Failed Settlements], 0),
+			    CALCULATE(
+			        [Settlement Count],
+			        REMOVEFILTERS(
+			            'fact_settlements'[settlement_status]
+			        )
+			    )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 870f8320-4473-4c1c-bcd3-33e9df0f4321
+
+	measure 'Settlement Pending Rate' =
+			
+			DIVIDE(
+			    COALESCE([Pending Settlements], 0),
+			    CALCULATE(
+			        [Settlement Count],
+			        REMOVEFILTERS(
+			            'fact_settlements'[settlement_status]
+			        )
+			    )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 70930139-b8ed-4d68-91da-880d61248392
+
+	measure 'Settlement Cancellation Rate' =
+			
+			DIVIDE(
+			    COALESCE([Cancelled Settlements], 0),
+			    CALCULATE(
+			        [Settlement Count],
+			        REMOVEFILTERS(
+			            'fact_settlements'[settlement_status]
+			        )
+			    )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: d4348cf5-db37-4153-999d-4252283bb72e
+
+	measure 'Settlement Status Percentage' =
+			
+			DIVIDE(
+			    [Settlement Count],
+			    CALCULATE(
+			        [Settlement Count],
+			        REMOVEFILTERS(
+			            'fact_settlements'[settlement_status]
+			        )
+			    )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 673131bd-70d4-4d84-b0ff-53fa849a11a4
+
+	measure 'Total Records Evaluated' = ```
+			
+			        SUM(
+			            'gold_data_quality_monitoring'[quality_input]
+			        )
+			```
+		formatString: 0
+		lineageTag: bc3c9da4-604a-46f8-96b4-dee65c975336
+
+	measure 'Accepted Records' = ```
+			
+			        SUM(
+			            'gold_data_quality_monitoring'[accepted_first_pass]
+			        )
+			```
+		formatString: 0
+		lineageTag: 45f96f9b-172c-45e7-9ef0-37c3cf91d833
+
+	measure 'Quarantined Records' = ```
+			
+			        SUM(
+			            'gold_data_quality_monitoring'[rejected_rows]
+			        )
+			```
+		formatString: 0
+		lineageTag: 4e9d2ba2-dba7-488b-a869-bc281fdfb466
+
+	measure 'Recovered Records' = ```
+			
+			        SUM(
+			            'gold_data_quality_monitoring'[recovered_rows]
+			        )
+			```
+		formatString: 0
+		lineageTag: 0bad1610-fc50-4787-a090-8524fcac2840
+
+	measure 'Open Rejects' = ```
+			
+			        SUM(
+			            'gold_data_quality_monitoring'[open_rejects]
+			        )
+			```
+		formatString: 0
+		lineageTag: 5779cff9-2c82-4d7b-ba49-919994433957
+
+	measure 'Data Quality Rate' = ```
+			
+			        DIVIDE(
+			            [Accepted Records],
+			            [Total Records Evaluated]
+			        )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4f030910-35d7-40e7-bd4d-db37c58ac568
+
+	measure 'Quarantine Rate' = ```
+			
+			        DIVIDE(
+			            [Quarantined Records],
+			            [Total Records Evaluated]
+			        )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 07243f46-1f1e-48f1-8a84-7f2557938c0e
+
+	measure 'Recovery Rate' = ```
+			
+			        DIVIDE(
+			            [Recovered Records],
+			            [Quarantined Records]
+			        )
+			```
+		formatString: 0.0000%;-0.0000%;0.0000%
+		lineageTag: 3c5edf6b-5a76-45db-a472-a1d75a0c63e1
+
+	measure 'Open Gold Failures' = ```
+			
+			        SUM(
+			            'gold_data_quality_monitoring'[open_gold_failure]
+			        )
+			```
+		formatString: 0
+		lineageTag: 44b492b7-52df-4bdd-a628-492fa61f3a7c
+
+	measure 'Processing Attempts' = ```
+			
+			        COUNTROWS(
+			            'gold_data_quality_monitoring'
+			        )
+			```
+		formatString: 0
+		lineageTag: a446ed1c-00e6-4694-963f-6734dabcff88
+
+	measure 'Failed Attempts' = ```
+			
+			        COALESCE(
+			            CALCULATE(
+			                [Processing Attempts],
+			                KEEPFILTERS(
+			                    'gold_data_quality_monitoring'[status] = "FAILED"
+			                )
+			            ),
+			            0
+			        )
+			```
+		formatString: 0
+		lineageTag: 3aca27b0-cdda-4945-857a-b23551a459d4
+
+	measure 'Regular Output' = ```
+			
+			        IF(
+			            HASONEVALUE(
+			                'gold_data_quality_monitoring'[data_layer]
+			            ),
+			            SUM(
+			                'gold_data_quality_monitoring'[regular_output]
+			            )
+			        )
+			```
+		formatString: 0
+		lineageTag: 29d32c42-d6ba-44e4-bb8e-e0cecc8d3122
+
+	measure 'Data Quality Color' = ```
+			
+			        SWITCH(
+			            TRUE(),
+			            ISBLANK([Data Quality Rate]), "#808080",
+			            [Data Quality Rate] >= 0.99, "#00876C",
+			            [Data Quality Rate] >= 0.95, "#D97706",
+			            "#C0392B"
+			        )
+			```
+		lineageTag: 7262a599-ea7c-45ed-b631-0de1d87053c9
+
+	measure 'Quarantine Color' = ```
+			
+			        SWITCH(
+			            TRUE(),
+			            ISBLANK([Quarantined Records]), "#808080",
+			            [Quarantined Records] = 0, "#00876C",
+			            "#D97706"
+			        )
+			```
+		lineageTag: 8b012ce3-b2a4-4659-940b-f2df1463da93
+
+	measure 'Gold Failure Color' = ```
+			
+			        SWITCH(
+			            TRUE(),
+			            ISBLANK([Open Gold Failures]), "#808080",
+			            [Open Gold Failures] = 0, "#00876C",
+			            "#C0392B"
+			        )
+			```
+		lineageTag: be7ef59a-47f7-40e7-bf7f-e657abe76863
+
+	column 'Measure Group'
+		isHidden
+		lineageTag: f631e94e-2076-4c04-a9c4-69fb222e70f9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Measure Group]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = calculated
+		mode: import
+		source =
+				DATATABLE(
+				    "Measure Group", STRING,
+				    {{"Capital Markets Analytics"}}
+				)
+
+	annotation PBI_Id = 74aaa5d4c85d4c02975bf80820307c90
+

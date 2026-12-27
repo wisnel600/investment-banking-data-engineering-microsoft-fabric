@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "Capital_First_Incremental_Load"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "dc24fd51-dce7-42c2-8b22-03a6233a9f0d"
+  }
+}

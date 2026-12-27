@@ -1,0 +1,237 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "9e4d34af-8531-45c1-abe0-f18d01e2d292",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Nb_Bronze_Full_Load",
+        "dependsOn": []
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "4883f58e-bb4d-40d0-8742-f4e3b6c366d5",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Nb_Silver_Dim_Full_Load",
+        "dependsOn": [
+          {
+            "activity": "Wait3",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "73e86e7a-6a9a-49a6-9e03-8184c1cd9de3",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Nb_Silver_Fact_Full_Load",
+        "dependsOn": [
+          {
+            "activity": "Wait1",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "00752806-c295-4cd7-9e7c-af16f6a50807",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Nb_Gold_Full_Load",
+        "dependsOn": [
+          {
+            "activity": "Wait2",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Wait",
+        "typeProperties": {
+          "waitTimeInSeconds": 30
+        },
+        "name": "Wait1",
+        "dependsOn": [
+          {
+            "activity": "Nb_Silver_Dim_Full_Load",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Wait",
+        "typeProperties": {
+          "waitTimeInSeconds": 30
+        },
+        "name": "Wait2",
+        "dependsOn": [
+          {
+            "activity": "Nb_Silver_Fact_Full_Load",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Wait",
+        "typeProperties": {
+          "waitTimeInSeconds": 30
+        },
+        "name": "Wait3",
+        "dependsOn": [
+          {
+            "activity": "Nb_Bronze_Full_Load",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "fd1b8b51-77b4-4fd6-8810-4081f59ad5a5",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 3,
+          "retryIntervalInSeconds": 120,
+          "secureInput": false,
+          "secureOutput": false,
+          "retryConditions": {
+            "type": "Expression",
+            "value": "@contains(activity('Data_Quality_Monitoring').Error.Message, 'TooManyRequestsForCapacity')"
+          }
+        },
+        "name": "Data_Quality_Monitoring",
+        "dependsOn": [
+          {
+            "activity": "Nb_Gold_Full_Load",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "IfCondition",
+        "typeProperties": {
+          "expression": {
+            "value": "@equals(activity('Nb_Gold_Full_Load').Status,'Failed')",
+            "type": "Expression"
+          },
+          "ifTrueActivities": [
+            {
+              "type": "Fail",
+              "typeProperties": {
+                "message": "Gold full load failed. Data quality monitoring completed successfully. Review the Gold notebook execution logs and the gold_model_audit table.",
+                "errorCode": "GOLD_FULL_LOAD_FAILED"
+              },
+              "name": "Fail_Gold_Full_Load",
+              "dependsOn": []
+            }
+          ],
+          "ifFalseActivities": []
+        },
+        "name": "Check_Gold_Status",
+        "dependsOn": [
+          {
+            "activity": "Data_Quality_Monitoring",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "fd1b8b51-77b4-4fd6-8810-4081f59ad5a5",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 3,
+          "retryIntervalInSeconds": 120,
+          "secureInput": false,
+          "secureOutput": false,
+          "retryConditions": {
+            "type": "Expression",
+            "value": "@contains(activity('Data_Quality_Monitoring_Upstream_Failure').Error.Message, 'TooManyRequestsForCapacity')"
+          }
+        },
+        "name": "Data_Quality_Monitoring_Upstream_Failure",
+        "dependsOn": [
+          {
+            "activity": "Nb_Gold_Full_Load",
+            "dependencyConditions": [
+              "Skipped"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Fail",
+        "typeProperties": {
+          "message": "Gold full load was skipped. Review Bronze and Silver pipeline activities",
+          "errorCode": "UPSTREAM_LOAD_FAILED"
+        },
+        "name": "Fail_Upstream_Load",
+        "dependsOn": [
+          {
+            "activity": "Data_Quality_Monitoring_Upstream_Failure",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      }
+    ],
+    "concurrency": 1
+  }
+}

@@ -1,0 +1,240 @@
+table dim_instrument
+	lineageTag: 569c617b-2983-4860-878c-5f032b39592d
+	sourceLineageTag: [dbo].[dim_instrument]
+
+	column instrument_id
+		dataType: string
+		lineageTag: 8615ac03-0c16-4842-b835-b8340b882d99
+		sourceLineageTag: instrument_id
+		summarizeBy: none
+		sourceColumn: instrument_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column instrument_name
+		dataType: string
+		lineageTag: 8cf3a3f6-f261-4ec3-875f-2e961d2c01e9
+		sourceLineageTag: instrument_name
+		summarizeBy: none
+		sourceColumn: instrument_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column instrument_type
+		dataType: string
+		lineageTag: 0fd626f0-bd80-47ca-9d53-1b17df2492de
+		sourceLineageTag: instrument_type
+		summarizeBy: none
+		sourceColumn: instrument_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column isin
+		dataType: string
+		lineageTag: 6a1de93b-8665-462a-ba17-199211a6e0c4
+		sourceLineageTag: isin
+		summarizeBy: none
+		sourceColumn: isin
+
+		annotation SummarizationSetBy = Automatic
+
+	column ticker_symbol
+		dataType: string
+		lineageTag: 083107f9-aaae-4c76-a00d-f2bbe5810e46
+		sourceLineageTag: ticker_symbol
+		summarizeBy: none
+		sourceColumn: ticker_symbol
+
+		annotation SummarizationSetBy = Automatic
+
+	column exchange_id
+		dataType: string
+		lineageTag: 486645e9-8f6a-4e98-9b31-ed806d2e167b
+		sourceLineageTag: exchange_id
+		summarizeBy: none
+		sourceColumn: exchange_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column issuer_id
+		dataType: string
+		lineageTag: a2d39474-0c96-4a37-893b-df07528436c5
+		sourceLineageTag: issuer_id
+		summarizeBy: none
+		sourceColumn: issuer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency
+		dataType: string
+		lineageTag: 061312dc-a42a-4986-8730-0f6af8ac67cd
+		sourceLineageTag: currency
+		summarizeBy: none
+		sourceColumn: currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_code
+		dataType: string
+		lineageTag: 22bb2c25-f88a-4ba5-be92-7037737f6c4c
+		sourceLineageTag: country_code
+		summarizeBy: none
+		sourceColumn: country_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column sector
+		dataType: string
+		lineageTag: ecd2dc71-f599-4089-a7b7-851570c712bb
+		sourceLineageTag: sector
+		summarizeBy: none
+		sourceColumn: sector
+
+		annotation SummarizationSetBy = Automatic
+
+	column issue_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: eca7e259-2952-497f-8b90-354d6238ca55
+		sourceLineageTag: issue_date
+		summarizeBy: none
+		sourceColumn: issue_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column maturity_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ca097b23-b9f2-440c-9423-4b3d75101d99
+		sourceLineageTag: maturity_date
+		summarizeBy: none
+		sourceColumn: maturity_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column face_value
+		dataType: double
+		lineageTag: 2fc7a003-7a7f-49c1-8ac3-56bb5c34a726
+		sourceLineageTag: face_value
+		summarizeBy: sum
+		sourceColumn: face_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column coupon_rate
+		dataType: double
+		lineageTag: 08592667-bc10-45e7-baf3-841163acd844
+		sourceLineageTag: coupon_rate
+		summarizeBy: sum
+		sourceColumn: coupon_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column credit_rating
+		dataType: string
+		lineageTag: 60d619cc-72e5-4857-9354-9be64a49454f
+		sourceLineageTag: credit_rating
+		summarizeBy: none
+		sourceColumn: credit_rating
+
+		annotation SummarizationSetBy = Automatic
+
+	column instrument_status
+		dataType: string
+		lineageTag: b78d37b3-ddf6-47d2-bc7b-851faf141434
+		sourceLineageTag: instrument_status
+		summarizeBy: none
+		sourceColumn: instrument_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column effective_start_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d7752e76-4d99-4429-8df6-682551e16c98
+		sourceLineageTag: effective_start_date
+		summarizeBy: none
+		sourceColumn: effective_start_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column effective_end_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3500f6fb-a787-4e89-a961-ea192c9316a3
+		sourceLineageTag: effective_end_date
+		summarizeBy: none
+		sourceColumn: effective_end_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_current
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: aa95e663-1f2e-4dcc-b7a7-42e4411d0950
+		sourceLineageTag: is_current
+		summarizeBy: none
+		sourceColumn: is_current
+
+		annotation SummarizationSetBy = Automatic
+
+	column version_number
+		dataType: int64
+		formatString: 0
+		lineageTag: a2343a48-533b-4d3c-be58-f9ea97dd2bc4
+		sourceLineageTag: version_number
+		summarizeBy: sum
+		sourceColumn: version_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column record_hash
+		dataType: string
+		lineageTag: cfeb67c1-556e-44f1-acd3-36e9a2133266
+		sourceLineageTag: record_hash
+		summarizeBy: none
+		sourceColumn: record_hash
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f0f2c1e1-af7c-429e-afda-713344b296cc
+		sourceLineageTag: created_timestamp
+		summarizeBy: none
+		sourceColumn: created_timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	column updated_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: af223333-8a31-42b5-b378-56441ce865b0
+		sourceLineageTag: updated_timestamp
+		summarizeBy: none
+		sourceColumn: updated_timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	column instrument_key
+		dataType: int64
+		formatString: 0
+		lineageTag: efdf39bc-2041-41c3-889f-8be745e63e29
+		sourceLineageTag: instrument_key
+		summarizeBy: sum
+		sourceColumn: instrument_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_instrument = entity
+		mode: directLake
+		source
+			entityName: dim_instrument
+			schemaName: dbo
+			expressionSource: 'DirectLake - LH_CapitalMarkets_Gold'
+

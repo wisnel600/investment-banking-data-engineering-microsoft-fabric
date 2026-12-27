@@ -1,0 +1,14 @@
+[
+  {
+    "name": "capital-markets",
+    "path": "/Files",
+    "target": {
+      "type": "AdlsGen2",
+      "adlsGen2": {
+        "connectionId": "7efa9b9c-8fe2-41bd-91b2-91439e56fd91",
+        "location": "https://yourstorageaccount.dfs.core.windows.net",
+        "subpath": "/capital-markets"
+      }
+    }
+  }
+]

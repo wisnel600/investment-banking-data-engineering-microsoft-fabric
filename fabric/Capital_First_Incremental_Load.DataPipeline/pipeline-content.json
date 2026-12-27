@@ -1,0 +1,199 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "b3936cc0-ddc0-4de4-88e8-d903195de413",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Bronze_Incremental_Load",
+        "dependsOn": []
+      },
+      {
+        "type": "Wait",
+        "typeProperties": {
+          "waitTimeInSeconds": 30
+        },
+        "name": "Wait1",
+        "dependsOn": [
+          {
+            "activity": "Bronze_Incremental_Load",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "085fa5ad-e63a-4204-817b-9847fc610894",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Silver_Incremental_Load",
+        "dependsOn": [
+          {
+            "activity": "Wait1",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Wait",
+        "typeProperties": {
+          "waitTimeInSeconds": 30
+        },
+        "name": "Wait2",
+        "dependsOn": [
+          {
+            "activity": "Silver_Incremental_Load",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "05b50dab-25c3-48d3-b4e3-615cd67dafeb",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Gold_Incremental_Load",
+        "dependsOn": [
+          {
+            "activity": "Wait2",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "fd1b8b51-77b4-4fd6-8810-4081f59ad5a5",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 3,
+          "retryIntervalInSeconds": 120,
+          "secureInput": false,
+          "secureOutput": false,
+          "retryConditions": {
+            "type": "Expression",
+            "value": "@contains(activity('Data_Quality_Monitoring').Error.Message, 'TooManyRequestsForCapacity')"
+          }
+        },
+        "name": "Data_Quality_Monitoring",
+        "dependsOn": [
+          {
+            "activity": "Gold_Incremental_Load",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "IfCondition",
+        "typeProperties": {
+          "expression": {
+            "value": "@equals(activity('Gold_Incremental_Load').Status,'Failed')",
+            "type": "Expression"
+          },
+          "ifTrueActivities": [
+            {
+              "type": "Fail",
+              "typeProperties": {
+                "message": "Gold incremental load failed. Data quality monitoring completed successfully. Please review the Gold notebook execution logs and the gold_incremental_batch_audit table.",
+                "errorCode": "GOLD_INCREMENTAL_LOAD_FAILED"
+              },
+              "name": "Fail_Gold_Incremental_Load",
+              "dependsOn": []
+            }
+          ],
+          "ifFalseActivities": []
+        },
+        "name": "Check_Gold_Status",
+        "dependsOn": [
+          {
+            "activity": "Data_Quality_Monitoring",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "fd1b8b51-77b4-4fd6-8810-4081f59ad5a5",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 3,
+          "retryIntervalInSeconds": 120,
+          "secureInput": false,
+          "secureOutput": false,
+          "retryConditions": {
+            "type": "Expression",
+            "value": "@contains(activity('Data_Quality_Monitoring_Upstream_Failure').Error.Message, 'TooManyRequestsForCapacity')"
+          }
+        },
+        "name": "Data_Quality_Monitoring_Upstream_Failure",
+        "dependsOn": [
+          {
+            "activity": "Gold_Incremental_Load",
+            "dependencyConditions": [
+              "Skipped"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Fail",
+        "typeProperties": {
+          "message": "Gold incremental load was skipped due to an upstream dependency. Review Bronze, Silver and Wait activities in the pipeline execution history.",
+          "errorCode": "UPSTREAM_LOAD_FAILED"
+        },
+        "name": "Fail_Upstream_Load",
+        "dependsOn": [
+          {
+            "activity": "Data_Quality_Monitoring_Upstream_Failure",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      }
+    ],
+    "concurrency": 1
+  }
+}

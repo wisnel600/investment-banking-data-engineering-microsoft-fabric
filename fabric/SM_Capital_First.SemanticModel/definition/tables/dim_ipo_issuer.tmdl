@@ -1,0 +1,153 @@
+table dim_ipo_issuer
+	lineageTag: 3a29fae8-3cdd-4bdd-8e10-611cc7f6aa9a
+	sourceLineageTag: [dbo].[dim_ipo_issuer]
+
+	column issuer_id
+		dataType: string
+		lineageTag: 62924e44-73f4-46d3-80a7-3d7d3ccba981
+		sourceLineageTag: issuer_id
+		summarizeBy: none
+		sourceColumn: issuer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column issuer_name
+		dataType: string
+		lineageTag: 589322ab-90a2-4232-b2af-22ecc0aa9017
+		sourceLineageTag: issuer_name
+		summarizeBy: none
+		sourceColumn: issuer_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column client_id
+		dataType: string
+		lineageTag: f0b7249c-594a-42fc-9faa-feaf9a4cbd9d
+		sourceLineageTag: client_id
+		summarizeBy: none
+		sourceColumn: client_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_code
+		dataType: string
+		lineageTag: 44828252-965a-4017-bf38-59b68048e0fb
+		sourceLineageTag: country_code
+		summarizeBy: none
+		sourceColumn: country_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column base_currency
+		dataType: string
+		lineageTag: 067d49b5-52ab-4a8e-ae2d-45136b99f374
+		sourceLineageTag: base_currency
+		summarizeBy: none
+		sourceColumn: base_currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column sector
+		dataType: string
+		lineageTag: db3064c0-3fc4-4e83-b085-6998ee3b5d11
+		sourceLineageTag: sector
+		summarizeBy: none
+		sourceColumn: sector
+
+		annotation SummarizationSetBy = Automatic
+
+	column issuer_status
+		dataType: string
+		lineageTag: 123a28d8-484b-45ae-a640-6289b94041f0
+		sourceLineageTag: issuer_status
+		summarizeBy: none
+		sourceColumn: issuer_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column effective_start_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f36915d8-28f5-45bb-a7f6-eeb1ff8c565c
+		sourceLineageTag: effective_start_date
+		summarizeBy: none
+		sourceColumn: effective_start_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column effective_end_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2db9e4b2-69f6-4371-ab2d-de3a4381694c
+		sourceLineageTag: effective_end_date
+		summarizeBy: none
+		sourceColumn: effective_end_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_current
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f2cf1a90-df9e-4b99-90cd-e50e193237e6
+		sourceLineageTag: is_current
+		summarizeBy: none
+		sourceColumn: is_current
+
+		annotation SummarizationSetBy = Automatic
+
+	column version_number
+		dataType: int64
+		formatString: 0
+		lineageTag: a558cc77-b1a0-4d9a-ad19-f618a44db2a5
+		sourceLineageTag: version_number
+		summarizeBy: sum
+		sourceColumn: version_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column record_hash
+		dataType: string
+		lineageTag: ba219f3a-3aa9-4eec-9f2d-122481d36d13
+		sourceLineageTag: record_hash
+		summarizeBy: none
+		sourceColumn: record_hash
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c017f27d-3695-4a87-bfc1-8c40aca114a3
+		sourceLineageTag: created_timestamp
+		summarizeBy: none
+		sourceColumn: created_timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	column updated_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 68c2bd02-21eb-49d4-ad29-bd590204f448
+		sourceLineageTag: updated_timestamp
+		summarizeBy: none
+		sourceColumn: updated_timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	column issuer_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 387d1533-aad3-4099-b576-2756781fc2f7
+		sourceLineageTag: issuer_key
+		summarizeBy: sum
+		sourceColumn: issuer_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_ipo_issuer = entity
+		mode: directLake
+		source
+			entityName: dim_ipo_issuer
+			schemaName: dbo
+			expressionSource: 'DirectLake - LH_CapitalMarkets_Gold'
+

@@ -1,0 +1,104 @@
+table gold_incremental_batch_audit
+	lineageTag: b7e00cf3-6579-435f-af4e-7dc7ccaeb046
+	sourceLineageTag: [dbo].[gold_incremental_batch_audit]
+
+	column run_id
+		dataType: string
+		lineageTag: 52bdf8c5-a71f-4019-9fe6-3e4a91a163ab
+		sourceLineageTag: run_id
+		summarizeBy: none
+		sourceColumn: run_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_entity
+		dataType: string
+		lineageTag: 923f936d-aaac-4234-920b-433278c311ed
+		sourceLineageTag: source_entity
+		summarizeBy: none
+		sourceColumn: source_entity
+
+		annotation SummarizationSetBy = Automatic
+
+	column target_table
+		dataType: string
+		lineageTag: 5b274c86-a14b-410f-8a03-d1e2c408fa02
+		sourceLineageTag: target_table
+		summarizeBy: none
+		sourceColumn: target_table
+
+		annotation SummarizationSetBy = Automatic
+
+	column batch_id
+		dataType: string
+		lineageTag: 37b55ecc-f2f9-4352-abee-2cc93e0acf60
+		sourceLineageTag: batch_id
+		summarizeBy: none
+		sourceColumn: batch_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_file_name
+		dataType: string
+		lineageTag: 52ab2fd1-6510-4b74-b0d1-92fe080cc1fc
+		sourceLineageTag: source_file_name
+		summarizeBy: none
+		sourceColumn: source_file_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 50d38ade-0fc9-471a-9dbd-d9e0fb22b768
+		sourceLineageTag: source_count
+		summarizeBy: sum
+		sourceColumn: source_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column inserted_or_updated_count
+		dataType: int64
+		formatString: 0
+		lineageTag: d5009418-5d18-4870-a0a2-50b52bd7831f
+		sourceLineageTag: inserted_or_updated_count
+		summarizeBy: sum
+		sourceColumn: inserted_or_updated_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 87772b91-36ad-43ca-9319-84961ab5d73f
+		sourceLineageTag: status
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column audit_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: de8ce61e-0621-4a87-815c-4701667e9853
+		sourceLineageTag: audit_timestamp
+		summarizeBy: none
+		sourceColumn: audit_timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	column error_message
+		dataType: string
+		lineageTag: 4909f16a-bb1d-4a0d-ab79-c321d4825ff9
+		sourceLineageTag: error_message
+		summarizeBy: none
+		sourceColumn: error_message
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gold_incremental_batch_audit = entity
+		mode: directLake
+		source
+			entityName: gold_incremental_batch_audit
+			schemaName: dbo
+			expressionSource: 'DirectLake - LH_CapitalMarkets_Gold'
+

@@ -1,0 +1,344 @@
+table gold_data_quality_monitoring
+	lineageTag: 6edd8df7-093b-430d-9680-a2e3e444bc6e
+	sourceLineageTag: [dbo].[gold_data_quality_monitoring]
+
+	column data_layer
+		dataType: string
+		lineageTag: 8233a2e3-e510-4820-a864-b603543ee5c8
+		sourceLineageTag: data_layer
+		summarizeBy: none
+		sourceColumn: data_layer
+
+		annotation SummarizationSetBy = Automatic
+
+	column load_type
+		dataType: string
+		lineageTag: 51ecaa5d-8624-4130-968a-16d7b478b4b0
+		sourceLineageTag: load_type
+		summarizeBy: none
+		sourceColumn: load_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column audit_type
+		dataType: string
+		lineageTag: db313328-76e2-4fd3-a11e-bce65ad95922
+		sourceLineageTag: audit_type
+		summarizeBy: none
+		sourceColumn: audit_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column run_id
+		dataType: string
+		lineageTag: ce505c97-6cef-4119-92ab-752300a99762
+		sourceLineageTag: run_id
+		summarizeBy: none
+		sourceColumn: run_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column batch_id
+		dataType: string
+		lineageTag: d83b199e-d809-4862-b69c-57ab450929ac
+		sourceLineageTag: batch_id
+		summarizeBy: none
+		sourceColumn: batch_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_entity
+		dataType: string
+		lineageTag: 39a96676-ada8-48bc-b3e3-d6412a9dad71
+		sourceLineageTag: source_entity
+		summarizeBy: none
+		sourceColumn: source_entity
+
+		annotation SummarizationSetBy = Automatic
+
+	column target_table
+		dataType: string
+		lineageTag: 626afa7e-46b7-4406-b5c1-048d79b2345f
+		sourceLineageTag: target_table
+		summarizeBy: none
+		sourceColumn: target_table
+
+		annotation SummarizationSetBy = Automatic
+
+	column audit_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: cd830ea2-8a00-4079-99e5-a0ec06406ae0
+		sourceLineageTag: audit_timestamp
+		summarizeBy: none
+		sourceColumn: audit_timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: db0a97a7-679e-445d-97e5-91e91f712fac
+		sourceLineageTag: status
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 3e851af1-3a6a-4c84-8215-79eb1d2b238f
+		sourceLineageTag: source_count
+		summarizeBy: sum
+		sourceColumn: source_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column processed_count
+		dataType: int64
+		formatString: 0
+		lineageTag: b8879082-f4b1-47af-a037-ee68f4802f61
+		sourceLineageTag: processed_count
+		summarizeBy: sum
+		sourceColumn: processed_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column audit_quarantine_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 399b0bb3-4f2a-4ea0-9cf1-579f015d7944
+		sourceLineageTag: audit_quarantine_count
+		summarizeBy: sum
+		sourceColumn: audit_quarantine_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_quarantine_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 471ffe6d-e497-4ab8-b852-3980947935c9
+		sourceLineageTag: actual_quarantine_count
+		summarizeBy: sum
+		sourceColumn: actual_quarantine_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column snapshot_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 7793fe3f-25fa-4bea-a1be-7d472f21d4b3
+		sourceLineageTag: snapshot_count
+		summarizeBy: sum
+		sourceColumn: snapshot_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column audit_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: f5d57847-e764-4fbe-8ca0-4e9cf0261ce3
+		sourceLineageTag: audit_date
+		summarizeBy: none
+		sourceColumn: audit_date
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_recovery
+		dataType: int64
+		formatString: 0
+		lineageTag: 66de7a85-8dd1-4e0f-849c-3e9258f01f66
+		sourceLineageTag: is_recovery
+		summarizeBy: sum
+		sourceColumn: is_recovery
+
+		annotation SummarizationSetBy = Automatic
+
+	column original_batch_id
+		dataType: string
+		lineageTag: 5c836e8d-ad8a-4b04-8b26-c9f2aba57432
+		sourceLineageTag: original_batch_id
+		summarizeBy: none
+		sourceColumn: original_batch_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column skipped
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b3a9fc5-be0b-4729-9c8b-41db515a610a
+		sourceLineageTag: skipped
+		summarizeBy: sum
+		sourceColumn: skipped
+
+		annotation SummarizationSetBy = Automatic
+
+	column ok
+		dataType: int64
+		formatString: 0
+		lineageTag: ffe33d4b-97e2-4e75-beab-78f31b7749aa
+		sourceLineageTag: ok
+		summarizeBy: sum
+		sourceColumn: ok
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarantine_count
+		dataType: int64
+		formatString: 0
+		lineageTag: a6260291-5f5f-4052-b330-3242eddef976
+		sourceLineageTag: quarantine_count
+		summarizeBy: sum
+		sourceColumn: quarantine_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column audit_discrepancy
+		dataType: int64
+		formatString: 0
+		lineageTag: 4b5bd774-f174-44a5-9040-58d2ddf7d583
+		sourceLineageTag: audit_discrepancy
+		summarizeBy: sum
+		sourceColumn: audit_discrepancy
+
+		annotation SummarizationSetBy = Automatic
+
+	column attempt_rank
+		dataType: int64
+		formatString: 0
+		lineageTag: 2112dcd7-194c-4f77-bac4-6663142bfd60
+		sourceLineageTag: attempt_rank
+		summarizeBy: sum
+		sourceColumn: attempt_rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column effective_rank
+		dataType: int64
+		formatString: 0
+		lineageTag: 8688c748-4b64-4abc-aeda-53655a7da2b2
+		sourceLineageTag: effective_rank
+		summarizeBy: sum
+		sourceColumn: effective_rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_latest
+		dataType: int64
+		formatString: 0
+		lineageTag: a5c6884f-29bd-48d7-969b-a6ccc3b1d67d
+		sourceLineageTag: is_latest
+		summarizeBy: sum
+		sourceColumn: is_latest
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_effective
+		dataType: int64
+		formatString: 0
+		lineageTag: 95fd16ac-fda7-41ca-8ba1-060813304765
+		sourceLineageTag: is_effective
+		summarizeBy: sum
+		sourceColumn: is_effective
+
+		annotation SummarizationSetBy = Automatic
+
+	column reconciliation_gap
+		dataType: int64
+		formatString: 0
+		lineageTag: 85c3bbc4-0c2f-4834-95f6-765948ec399b
+		sourceLineageTag: reconciliation_gap
+		summarizeBy: sum
+		sourceColumn: reconciliation_gap
+
+		annotation SummarizationSetBy = Automatic
+
+	column recovery_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c19f89ff-fb52-47b2-a3a9-e646eacc34bd
+		sourceLineageTag: recovery_timestamp
+		summarizeBy: none
+		sourceColumn: recovery_timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	column quality_input
+		dataType: int64
+		formatString: 0
+		lineageTag: 6b481e5c-f278-404f-8dc3-5fc5d9debdbc
+		sourceLineageTag: quality_input
+		summarizeBy: sum
+		sourceColumn: quality_input
+
+		annotation SummarizationSetBy = Automatic
+
+	column rejected_rows
+		dataType: int64
+		formatString: 0
+		lineageTag: 8647312d-b83b-44ee-9b4e-84799bd67ce9
+		sourceLineageTag: rejected_rows
+		summarizeBy: sum
+		sourceColumn: rejected_rows
+
+		annotation SummarizationSetBy = Automatic
+
+	column recovered_rows
+		dataType: int64
+		formatString: 0
+		lineageTag: a23790d3-f9fe-4505-8ac7-9d522666f3a0
+		sourceLineageTag: recovered_rows
+		summarizeBy: sum
+		sourceColumn: recovered_rows
+
+		annotation SummarizationSetBy = Automatic
+
+	column open_gold_failure
+		dataType: int64
+		formatString: 0
+		lineageTag: 354572aa-5570-4325-829b-07240a5ffb93
+		sourceLineageTag: open_gold_failure
+		summarizeBy: sum
+		sourceColumn: open_gold_failure
+
+		annotation SummarizationSetBy = Automatic
+
+	column regular_output
+		dataType: int64
+		formatString: 0
+		lineageTag: 59b09b5f-9cd0-4583-9771-60161678f2ae
+		sourceLineageTag: regular_output
+		summarizeBy: sum
+		sourceColumn: regular_output
+
+		annotation SummarizationSetBy = Automatic
+
+	column open_rejects
+		dataType: int64
+		formatString: 0
+		lineageTag: 0a9dbff4-70bc-4dbf-af13-ed6215714567
+		sourceLineageTag: open_rejects
+		summarizeBy: sum
+		sourceColumn: open_rejects
+
+		annotation SummarizationSetBy = Automatic
+
+	column accepted_first_pass
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c6497dc-77be-45b0-b3da-6b2e2a052986
+		sourceLineageTag: accepted_first_pass
+		summarizeBy: sum
+		sourceColumn: accepted_first_pass
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gold_data_quality_monitoring = entity
+		mode: directLake
+		source
+			entityName: gold_data_quality_monitoring
+			schemaName: dbo
+			expressionSource: 'DirectLake - LH_CapitalMarkets_Gold'
+

@@ -1,0 +1,101 @@
+relationship 0699054f-6047-464d-80fa-9569b0c4511a
+	fromColumn: fact_equity_trades.client_key
+	toColumn: dim_client.client_key
+
+relationship d1b91fd2-096d-4c51-8cba-a4cef3c37cd8
+	fromColumn: fact_bond_trades.client_key
+	toColumn: dim_client.client_key
+
+relationship f1ac18a4-bf57-49e5-ada0-ab1affca4ea7
+	fromColumn: fact_market_prices.issuer_key
+	toColumn: dim_issuer.issuer_key
+
+relationship 561300c3-acaa-47f8-ae29-1905f66d7c79
+	fromColumn: fact_bond_trades.issuer_key
+	toColumn: dim_issuer.issuer_key
+
+relationship bcd51536-89be-4cad-97de-89b62fd58078
+	fromColumn: fact_equity_trades.issuer_key
+	toColumn: dim_issuer.issuer_key
+
+relationship 0477cf81-ac2a-49a7-a70e-74603f19058d
+	fromColumn: fact_market_prices.instrument_key
+	toColumn: dim_instrument.instrument_key
+
+relationship 66bdc3d6-5cff-4bc4-8c36-0230beaf8e41
+	fromColumn: fact_bond_trades.instrument_key
+	toColumn: dim_instrument.instrument_key
+
+relationship 834d74af-7480-4b16-99cb-618248fabd2c
+	fromColumn: fact_equity_trades.instrument_key
+	toColumn: dim_instrument.instrument_key
+
+relationship ac885a6c-775e-4443-813c-4321d8d78858
+	fromColumn: fact_market_prices.exchange_key
+	toColumn: dim_exchange.exchange_key
+
+relationship 41db5d59-05ae-475a-a028-5161e4edf2a4
+	fromColumn: fact_bond_trades.exchange_key
+	toColumn: dim_exchange.exchange_key
+
+relationship aead1e78-c406-4c24-b467-762a8d6a6215
+	fromColumn: fact_equity_trades.exchange_key
+	toColumn: dim_exchange.exchange_key
+
+relationship 5f288b45-aa95-4979-b3fc-0c4bebb95fb8
+	fromColumn: fact_equity_trades.currency_key
+	toColumn: dim_currency.currency_key
+
+relationship 878ada48-4b41-431b-83db-27957e6f3fb7
+	fromColumn: fact_bond_trades.currency_key
+	toColumn: dim_currency.currency_key
+
+relationship 66829a87-5999-414f-b53c-5c327b018c30
+	fromColumn: fact_market_prices.currency_key
+	toColumn: dim_currency.currency_key
+
+relationship 0989d2a4-073c-4759-8696-8feef0e16635
+	fromColumn: fact_settlements.currency_key
+	toColumn: dim_currency.currency_key
+
+relationship 4b23541b-26b7-4f8d-97a3-da2c0b1aa8aa
+	fromColumn: fact_equity_trades.trade_date_key
+	toColumn: dim_date.date_key
+
+relationship 26640233-7130-42e6-b61e-4c44eed8c5d0
+	fromColumn: fact_bond_trades.trade_date_key
+	toColumn: dim_date.date_key
+
+relationship 466773e3-d319-47a6-ba63-278b3efa5bf4
+	isActive: false
+	fromColumn: fact_bond_trades.settlement_date_key
+	toColumn: dim_date.date_key
+
+relationship dd844654-b0db-48fc-a873-64677865f6eb
+	fromColumn: fact_market_prices.market_date_key
+	toColumn: dim_date.date_key
+
+relationship b54e9fdf-a016-428e-a104-cb1bab55e427
+	fromColumn: fact_settlements.settlement_date_key
+	toColumn: dim_date.date_key
+
+relationship 24d58e87-5ee7-463a-a33b-e3fa84b5daea
+	fromColumn: fact_ipo.exchange_key
+	toColumn: dim_exchange.exchange_key
+
+relationship 3f99bcf2-1235-42d7-bcf2-74522fa7b748
+	fromColumn: fact_ipo.listing_date_key
+	toColumn: dim_date.date_key
+
+relationship 77cab72b-cefd-4868-9e7c-054ee9e53624
+	fromColumn: fact_ipo.instrument_key
+	toColumn: dim_instrument.instrument_key
+
+relationship 60bf9d8a-1770-49fb-b657-ee7df6aea861
+	fromColumn: fact_ipo.currency_key
+	toColumn: dim_currency.currency_key
+
+relationship f981cbd2-c70e-46c5-8b66-ad94be0f5ee6
+	fromColumn: fact_ipo.issuer_key
+	toColumn: dim_ipo_issuer.issuer_key
+

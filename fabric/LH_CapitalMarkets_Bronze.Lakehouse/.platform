@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Lakehouse",
+    "displayName": "LH_CapitalMarkets_Bronze"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "bbcab1cb-67e3-4735-8817-4369f721c4a1"
+  }
+}

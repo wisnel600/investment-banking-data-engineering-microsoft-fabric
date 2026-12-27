@@ -1,0 +1,69 @@
+table fact_settlements
+	lineageTag: 06d07019-083b-4799-bfcf-7b28193c1285
+	sourceLineageTag: [dbo].[fact_settlements]
+
+	column settlement_id
+		dataType: string
+		lineageTag: 3efd5536-e7c0-466d-ac4c-dbb2cfc67b19
+		sourceLineageTag: settlement_id
+		summarizeBy: none
+		sourceColumn: settlement_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column settlement_amount
+		dataType: double
+		lineageTag: 83761f86-15a3-4319-aa99-5602a1ec504c
+		sourceLineageTag: settlement_amount
+		summarizeBy: sum
+		sourceColumn: settlement_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column settlement_status
+		dataType: string
+		lineageTag: 8bbfeb28-f076-43f1-a5bc-8afd2c1fa3d6
+		sourceLineageTag: settlement_status
+		summarizeBy: none
+		sourceColumn: settlement_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column failure_reason
+		dataType: string
+		lineageTag: dd5a044f-d69d-42fd-a518-41ec89c6e450
+		sourceLineageTag: failure_reason
+		summarizeBy: none
+		sourceColumn: failure_reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 64d64fd1-6d81-423c-8fad-f46ac91db912
+		sourceLineageTag: currency_key
+		summarizeBy: sum
+		sourceColumn: currency_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column settlement_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 436e2e52-f5ef-45d8-b626-6c0ff0483813
+		sourceLineageTag: settlement_date_key
+		summarizeBy: sum
+		sourceColumn: settlement_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_settlements = entity
+		mode: directLake
+		source
+			entityName: fact_settlements
+			schemaName: dbo
+			expressionSource: 'DirectLake - LH_CapitalMarkets_Gold'
+

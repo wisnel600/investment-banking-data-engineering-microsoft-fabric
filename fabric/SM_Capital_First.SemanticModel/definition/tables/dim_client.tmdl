@@ -1,0 +1,199 @@
+table dim_client
+	lineageTag: e1ef1797-50ad-4780-850c-50505df7d2f3
+	sourceLineageTag: [dbo].[dim_client]
+
+	column client_id
+		dataType: string
+		lineageTag: 47c9a46a-d2bd-426d-a8c6-f06554363636
+		sourceLineageTag: client_id
+		summarizeBy: none
+		sourceColumn: client_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column client_name
+		dataType: string
+		lineageTag: 74213143-db49-4c84-ac46-9f4c9c55f2a9
+		sourceLineageTag: client_name
+		summarizeBy: none
+		sourceColumn: client_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column client_type
+		dataType: string
+		lineageTag: a96058f1-cf02-43cb-8ff0-6a17470782da
+		sourceLineageTag: client_type
+		summarizeBy: none
+		sourceColumn: client_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column industry
+		dataType: string
+		lineageTag: c381730b-644f-40bf-9b20-2dfa4e1a5dff
+		sourceLineageTag: industry
+		summarizeBy: none
+		sourceColumn: industry
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_code
+		dataType: string
+		lineageTag: 133bc7de-5262-4f5b-9ffa-3e933cf1fef4
+		sourceLineageTag: country_code
+		summarizeBy: none
+		sourceColumn: country_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: 08c21e08-ea01-44e0-bd48-a0f07df60552
+		sourceLineageTag: country
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: c26a66aa-d102-4931-832d-42aafe001293
+		sourceLineageTag: region
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column base_currency
+		dataType: string
+		lineageTag: 6db04625-9271-46ed-9ff4-18062f79df4b
+		sourceLineageTag: base_currency
+		summarizeBy: none
+		sourceColumn: base_currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column relationship_manager_id
+		dataType: string
+		lineageTag: d3e7d650-92e6-4c88-8f14-68cfab302213
+		sourceLineageTag: relationship_manager_id
+		summarizeBy: none
+		sourceColumn: relationship_manager_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column onboarding_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: afa3957f-1d12-4bc5-8f70-e88b5c02218e
+		sourceLineageTag: onboarding_date
+		summarizeBy: none
+		sourceColumn: onboarding_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column client_status
+		dataType: string
+		lineageTag: efbf62db-dad8-44fa-b3e8-aca0696a9200
+		sourceLineageTag: client_status
+		summarizeBy: none
+		sourceColumn: client_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column risk_category
+		dataType: string
+		lineageTag: 3b198a84-661d-4308-b792-e55dac11087f
+		sourceLineageTag: risk_category
+		summarizeBy: none
+		sourceColumn: risk_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column effective_start_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 33248db6-feca-4214-ace4-b6fc09cffe0e
+		sourceLineageTag: effective_start_date
+		summarizeBy: none
+		sourceColumn: effective_start_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column effective_end_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b4b98c30-7400-4754-bb0f-875d44491cb7
+		sourceLineageTag: effective_end_date
+		summarizeBy: none
+		sourceColumn: effective_end_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_current
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a3165d43-e5f0-47c8-a2ac-0ffc7f91a4a5
+		sourceLineageTag: is_current
+		summarizeBy: none
+		sourceColumn: is_current
+
+		annotation SummarizationSetBy = Automatic
+
+	column version_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 8c75a030-c460-4cd0-b4ab-1fde8d9a7c79
+		sourceLineageTag: version_number
+		summarizeBy: sum
+		sourceColumn: version_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column record_hash
+		dataType: string
+		lineageTag: 6b589089-8f56-4ab1-82b9-743b72aefa9c
+		sourceLineageTag: record_hash
+		summarizeBy: none
+		sourceColumn: record_hash
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 464e18fc-792b-4ac6-ab60-0d8ca9370ad2
+		sourceLineageTag: created_timestamp
+		summarizeBy: none
+		sourceColumn: created_timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	column updated_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2bce272c-f339-443b-b7db-8db6d4aac988
+		sourceLineageTag: updated_timestamp
+		summarizeBy: none
+		sourceColumn: updated_timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	column client_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 59a68ddb-0cb0-4242-8536-060c8894737e
+		sourceLineageTag: client_key
+		summarizeBy: sum
+		sourceColumn: client_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_client = entity
+		mode: directLake
+		source
+			entityName: dim_client
+			schemaName: dbo
+			expressionSource: 'DirectLake - LH_CapitalMarkets_Gold'
+

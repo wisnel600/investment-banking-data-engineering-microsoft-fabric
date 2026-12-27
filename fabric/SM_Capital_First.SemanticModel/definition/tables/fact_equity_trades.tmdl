@@ -1,0 +1,141 @@
+table fact_equity_trades
+	lineageTag: 3cefba0e-4d8a-4a07-9a0c-5d30fa152ef2
+	sourceLineageTag: [dbo].[fact_equity_trades]
+
+	column trade_id
+		dataType: string
+		lineageTag: caa32223-ba2e-409b-b758-3cf24d9724a2
+		sourceLineageTag: trade_id
+		summarizeBy: none
+		sourceColumn: trade_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column trade_type
+		dataType: string
+		lineageTag: 10af98ea-d9cf-43e8-b39f-35a2f8f796ce
+		sourceLineageTag: trade_type
+		summarizeBy: none
+		sourceColumn: trade_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column trade_status
+		dataType: string
+		lineageTag: 706bcf9c-76a4-40dc-b34b-ea52cb6dfe0d
+		sourceLineageTag: trade_status
+		summarizeBy: none
+		sourceColumn: trade_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 1ee4866d-fdb0-4731-89d6-dcc5afe8fadf
+		sourceLineageTag: quantity
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column price
+		dataType: double
+		lineageTag: 848291de-82a6-4080-a165-2811b9951157
+		sourceLineageTag: price
+		summarizeBy: sum
+		sourceColumn: price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column gross_amount
+		dataType: double
+		lineageTag: eeba26dc-5d37-4023-a43c-a25bd52eb4ac
+		sourceLineageTag: gross_amount
+		summarizeBy: sum
+		sourceColumn: gross_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column commission
+		dataType: double
+		lineageTag: 3f6d7dcb-3bd5-433b-bfed-65b65ae7c89c
+		sourceLineageTag: commission
+		summarizeBy: sum
+		sourceColumn: commission
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column client_key
+		dataType: int64
+		formatString: 0
+		lineageTag: b62a9c0c-2136-49ec-a301-427faa4aeaeb
+		sourceLineageTag: client_key
+		summarizeBy: sum
+		sourceColumn: client_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency_key
+		dataType: int64
+		formatString: 0
+		lineageTag: c308dcbd-98ad-4f16-ac5a-3d5d7b011eaa
+		sourceLineageTag: currency_key
+		summarizeBy: sum
+		sourceColumn: currency_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column instrument_key
+		dataType: int64
+		formatString: 0
+		lineageTag: d48ac14a-809c-487a-bba0-0223b7e8612c
+		sourceLineageTag: instrument_key
+		summarizeBy: sum
+		sourceColumn: instrument_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column issuer_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 95c0fe22-d21f-4887-aeb4-a88f8b5a3690
+		sourceLineageTag: issuer_key
+		summarizeBy: sum
+		sourceColumn: issuer_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column exchange_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 01e90670-ae3b-4341-bc63-c421fd467a2f
+		sourceLineageTag: exchange_key
+		summarizeBy: sum
+		sourceColumn: exchange_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column trade_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 38295243-b4cc-431a-8b0f-0c4a8bf2a7c3
+		sourceLineageTag: trade_date_key
+		summarizeBy: sum
+		sourceColumn: trade_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_equity_trades = entity
+		mode: directLake
+		source
+			entityName: fact_equity_trades
+			schemaName: dbo
+			expressionSource: 'DirectLake - LH_CapitalMarkets_Gold'
+

@@ -1,0 +1,175 @@
+table fact_bond_trades
+	lineageTag: d7a1049c-4d75-43ba-932c-b3ff2f425bfa
+	sourceLineageTag: [dbo].[fact_bond_trades]
+
+	column bond_trade_id
+		dataType: string
+		lineageTag: 91a812a7-0933-4cce-a695-e511b452f55c
+		sourceLineageTag: bond_trade_id
+		summarizeBy: none
+		sourceColumn: bond_trade_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column trade_status
+		dataType: string
+		lineageTag: 4af9af93-7996-4f70-8dfc-9d265db82967
+		sourceLineageTag: trade_status
+		summarizeBy: none
+		sourceColumn: trade_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: f37fe00d-b511-4bad-b880-3cf0e3c35949
+		sourceLineageTag: quantity
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column face_value
+		dataType: double
+		lineageTag: a455f649-64b0-4117-a21b-58282e86796b
+		sourceLineageTag: face_value
+		summarizeBy: sum
+		sourceColumn: face_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column clean_price
+		dataType: double
+		lineageTag: 4726c93e-307f-4388-9cea-382ad24bac87
+		sourceLineageTag: clean_price
+		summarizeBy: sum
+		sourceColumn: clean_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column dirty_price
+		dataType: double
+		lineageTag: 622b3cf8-c09b-4d44-b277-c5bea511bdda
+		sourceLineageTag: dirty_price
+		summarizeBy: sum
+		sourceColumn: dirty_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column accrued_interest_per_100
+		dataType: double
+		lineageTag: 7d5062bc-330c-4995-b5ad-a3561d5b52a6
+		sourceLineageTag: accrued_interest_per_100
+		summarizeBy: sum
+		sourceColumn: accrued_interest_per_100
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column gross_amount
+		dataType: double
+		lineageTag: 0b59dbfa-586f-4228-80fb-f678767db5d1
+		sourceLineageTag: gross_amount
+		summarizeBy: sum
+		sourceColumn: gross_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column yield_to_maturity
+		dataType: double
+		lineageTag: 1120821f-2e9d-4354-8f64-1bedeb117af9
+		sourceLineageTag: yield_to_maturity
+		summarizeBy: sum
+		sourceColumn: yield_to_maturity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column client_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 161f232b-beff-438c-8f69-e7578be8f954
+		sourceLineageTag: client_key
+		summarizeBy: sum
+		sourceColumn: client_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 30e183c5-5671-4fe6-a985-dbd78c061c0b
+		sourceLineageTag: currency_key
+		summarizeBy: sum
+		sourceColumn: currency_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column instrument_key
+		dataType: int64
+		formatString: 0
+		lineageTag: dfaed744-16b8-4728-b783-3b7cf279fea8
+		sourceLineageTag: instrument_key
+		summarizeBy: sum
+		sourceColumn: instrument_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column issuer_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 6e0c1f0f-44ba-4839-9016-d777ffb39b14
+		sourceLineageTag: issuer_key
+		summarizeBy: sum
+		sourceColumn: issuer_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column exchange_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 4af79a4a-94db-4a8d-b672-8973e35e7847
+		sourceLineageTag: exchange_key
+		summarizeBy: sum
+		sourceColumn: exchange_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column trade_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: f840abec-28d1-411f-80b8-6e2e423e6f5b
+		sourceLineageTag: trade_date_key
+		summarizeBy: sum
+		sourceColumn: trade_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column settlement_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 2aad3baa-e51d-47ad-b572-d2acdc91183a
+		sourceLineageTag: settlement_date_key
+		summarizeBy: sum
+		sourceColumn: settlement_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_bond_trades = entity
+		mode: directLake
+		source
+			entityName: fact_bond_trades
+			schemaName: dbo
+			expressionSource: 'DirectLake - LH_CapitalMarkets_Gold'
+

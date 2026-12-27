@@ -1,0 +1,86 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "f699ab20851db0b02001",
+  "displayName": "Data Quality & Monitoring",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#081321'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "b9d061593104610638ea",
+      "target": "9e15254f80ad87659245",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b9d061593104610638ea",
+      "target": "fe5d8b58880b14e9d9ed",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b9d061593104610638ea",
+      "target": "1ba97e49e3732814438b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b9d061593104610638ea",
+      "target": "4d67402771a82c85d074",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b9d061593104610638ea",
+      "target": "4f9bf9709a650a241c04",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b9d061593104610638ea",
+      "target": "4055e9757e0d0b054cb3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b9d061593104610638ea",
+      "target": "4f82fbc054dd4598025d",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b9d061593104610638ea",
+      "target": "cdf6d2807d7c80d87487",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b9d061593104610638ea",
+      "target": "a3469db01bd1c803752b",
+      "type": "DataFilter"
+    },
+    {
+      "source": "b9d061593104610638ea",
+      "target": "58d657299adbe99561e0",
+      "type": "DataFilter"
+    }
+  ]
+}

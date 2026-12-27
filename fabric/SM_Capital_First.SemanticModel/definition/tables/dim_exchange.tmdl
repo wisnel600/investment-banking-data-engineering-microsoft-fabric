@@ -1,0 +1,57 @@
+table dim_exchange
+	lineageTag: ed1f5708-f747-44e6-ac21-d387c83f23eb
+	sourceLineageTag: [dbo].[dim_exchange]
+
+	column exchange_id
+		dataType: string
+		lineageTag: 7bb657a8-8225-4977-a756-247610899014
+		sourceLineageTag: exchange_id
+		summarizeBy: none
+		sourceColumn: exchange_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column exchange_name
+		dataType: string
+		lineageTag: 8dce0b26-84bf-4c49-bc58-e36744f9cdd5
+		sourceLineageTag: exchange_name
+		summarizeBy: none
+		sourceColumn: exchange_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_code
+		dataType: string
+		lineageTag: 2e7e484c-30ba-4981-bad6-e4f4c7fdcdd3
+		sourceLineageTag: country_code
+		summarizeBy: none
+		sourceColumn: country_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency
+		dataType: string
+		lineageTag: ed97558a-1757-489d-83e2-491c6e7c5bd2
+		sourceLineageTag: currency
+		summarizeBy: none
+		sourceColumn: currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column exchange_key
+		dataType: int64
+		formatString: 0
+		lineageTag: e5c9cddb-452f-420e-8aa0-6b5837665aab
+		sourceLineageTag: exchange_key
+		summarizeBy: sum
+		sourceColumn: exchange_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_exchange = entity
+		mode: directLake
+		source
+			entityName: dim_exchange
+			schemaName: dbo
+			expressionSource: 'DirectLake - LH_CapitalMarkets_Gold'
+

@@ -1,0 +1,140 @@
+table dim_date
+	lineageTag: 1245b5aa-8d94-427f-a9a6-04f3c29ae65d
+	sourceLineageTag: [dbo].[dim_date]
+
+	column calendar_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e91e4226-6a9b-4278-9f27-59d5fadf29e2
+		sourceLineageTag: calendar_date
+		summarizeBy: none
+		sourceColumn: calendar_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: e4940233-aeec-47cd-9e7d-2b5a648c11eb
+		sourceLineageTag: date_key
+		summarizeBy: sum
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column calendar_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 3a42e3a6-12f6-4109-b033-b6c0b8743220
+		sourceLineageTag: calendar_year
+		summarizeBy: sum
+		sourceColumn: calendar_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column calendar_quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 58179486-6e77-45a0-a0b4-740049ed72e8
+		sourceLineageTag: calendar_quarter
+		summarizeBy: sum
+		sourceColumn: calendar_quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 68262db0-b43b-4bac-a325-c430f44692ca
+		sourceLineageTag: month_number
+		summarizeBy: sum
+		sourceColumn: month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: 44ca6b98-2a43-4f45-b1af-35408393c317
+		sourceLineageTag: month_name
+		summarizeBy: none
+		sourceColumn: month_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_month
+		dataType: string
+		lineageTag: 760f7d0b-a392-4e1f-b5c9-463868d9d6ca
+		sourceLineageTag: year_month
+		summarizeBy: none
+		sourceColumn: year_month
+		sortByColumn: month_number
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_month
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f43d23c-b11d-465a-94ae-9003dee18616
+		sourceLineageTag: day_of_month
+		summarizeBy: sum
+		sourceColumn: day_of_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_week_number
+		dataType: int64
+		formatString: 0
+		lineageTag: d8aba574-adab-4384-a54b-983f47172e05
+		sourceLineageTag: day_of_week_number
+		summarizeBy: sum
+		sourceColumn: day_of_week_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_name
+		dataType: string
+		lineageTag: a5dd07f3-3ef4-4182-b0ea-a050ccd8929f
+		sourceLineageTag: day_name
+		summarizeBy: none
+		sourceColumn: day_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column week_of_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 1c5a73ef-e960-4a1b-ad59-dd30ddfdf6e7
+		sourceLineageTag: week_of_year
+		summarizeBy: sum
+		sourceColumn: week_of_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_weekend
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2eabd769-fd1c-4a2f-9775-7a16eb4c20d6
+		sourceLineageTag: is_weekend
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column calendar_year_quarter
+		dataType: string
+		lineageTag: 78d039f6-9c62-4943-bb7a-a03c7584e853
+		sourceLineageTag: calendar_year_quarter
+		summarizeBy: none
+		sourceColumn: calendar_year_quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = entity
+		mode: directLake
+		source
+			entityName: dim_date
+			schemaName: dbo
+			expressionSource: 'DirectLake - LH_CapitalMarkets_Gold'
+

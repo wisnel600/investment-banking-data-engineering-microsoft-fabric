@@ -1,0 +1,154 @@
+table fact_ipo
+	lineageTag: 5e4c0691-8886-4d5b-a7a8-4f4e35fb98f1
+	sourceLineageTag: [dbo].[fact_ipo]
+
+	column ipo_id
+		dataType: string
+		lineageTag: 7ee21d7d-ab62-48eb-9ac3-396c7dc729e9
+		sourceLineageTag: ipo_id
+		summarizeBy: none
+		sourceColumn: ipo_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column issue_price
+		dataType: double
+		lineageTag: fb0a5084-9a0d-45a0-8dda-ca0995f6411e
+		sourceLineageTag: issue_price
+		summarizeBy: sum
+		sourceColumn: issue_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column shares_offered
+		dataType: int64
+		formatString: 0
+		lineageTag: 14fe32eb-c67e-4259-9728-085edf647844
+		sourceLineageTag: shares_offered
+		summarizeBy: sum
+		sourceColumn: shares_offered
+
+		annotation SummarizationSetBy = Automatic
+
+	column subscription_ratio
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 8747cc79-6753-466f-850f-266144fdb16b
+		sourceLineageTag: subscription_ratio
+		summarizeBy: sum
+		sourceColumn: subscription_ratio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column issue_size
+		dataType: double
+		lineageTag: 763b3baf-9c12-45ac-bc2b-1904b4bac48b
+		sourceLineageTag: issue_size
+		summarizeBy: sum
+		sourceColumn: issue_size
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column underwriting_fee
+		dataType: double
+		lineageTag: fbe709af-3778-4849-96c3-e4d535528e8b
+		sourceLineageTag: underwriting_fee
+		summarizeBy: sum
+		sourceColumn: underwriting_fee
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ipo_status
+		dataType: string
+		lineageTag: 74695018-9a54-4e39-be89-1830c3c0088e
+		sourceLineageTag: ipo_status
+		summarizeBy: none
+		sourceColumn: ipo_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column issue_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 5453fc76-c9f9-4e53-980e-2bb681a4e608
+		sourceLineageTag: issue_date_key
+		summarizeBy: sum
+		sourceColumn: issue_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column listing_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 8f56a947-6515-4277-bfd5-0cc19eff4897
+		sourceLineageTag: listing_date_key
+		summarizeBy: sum
+		sourceColumn: listing_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column issuer_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 8eff0b22-a344-4e95-aa28-39223a4d2b51
+		sourceLineageTag: issuer_key
+		summarizeBy: sum
+		sourceColumn: issuer_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column client_key
+		dataType: int64
+		formatString: 0
+		lineageTag: cec6d3ae-fbf5-4c47-ab8d-6349714eab20
+		sourceLineageTag: client_key
+		summarizeBy: sum
+		sourceColumn: client_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column instrument_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 104fadf0-acb1-48fe-93bf-f7f7f6a4905d
+		sourceLineageTag: instrument_key
+		summarizeBy: sum
+		sourceColumn: instrument_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column exchange_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 78c3d43f-213e-45a2-871d-436ed88c1bed
+		sourceLineageTag: exchange_key
+		summarizeBy: sum
+		sourceColumn: exchange_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 40d0fd4e-a139-468c-805a-d690c5db569b
+		sourceLineageTag: currency_key
+		summarizeBy: sum
+		sourceColumn: currency_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_ipo = entity
+		mode: directLake
+		source
+			entityName: fact_ipo
+			schemaName: dbo
+			expressionSource: 'DirectLake - LH_CapitalMarkets_Gold'
+
